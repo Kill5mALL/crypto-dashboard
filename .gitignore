@@ -1,0 +1,10 @@
+# Nuxt/Node ignores
+node_modules/
+.nuxt/
+.output/
+.env
+
+# Dev/Misc ignores
+dist/
+*.log
+.DS_Store
