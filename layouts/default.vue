@@ -5,6 +5,8 @@ import { useProfile } from '~/composables/useProfile';
 import { useAuth } from '~/composables/useAuth';
 import { useSettings } from '~/composables/useSettings';
 
+import { Zap, LayoutDashboard, UserCircle, Settings, Search, LogIn } from 'lucide-vue-next';
+
 const profile = useProfile();
 const router = useRouter();
 const { isAuthenticated } = useAuth();
@@ -78,14 +80,20 @@ const initials = computed(() => {
   <div class="layout">
     <aside class="sidebar glass-panel">
       <div class="logo">
-        <div class="logo-icon"></div>
+        <Zap class="logo-icon-svg" />
         <h2>CryptoDash</h2>
       </div>
       <nav class="nav-menu">
         <NuxtLink to="/" class="nav-item" active-class="active">
+          <LayoutDashboard :size="18" class="nav-icon" />
           {{ t('overview') }}
         </NuxtLink>
+        <NuxtLink to="/account" class="nav-item" active-class="active">
+          <UserCircle :size="18" class="nav-icon" />
+          {{ t('account') }}
+        </NuxtLink>
         <NuxtLink to="/settings" class="nav-item" active-class="active">
+          <Settings :size="18" class="nav-icon" />
           {{ t('settings') }}
         </NuxtLink>
       </nav>
@@ -94,6 +102,7 @@ const initials = computed(() => {
       <header class="topbar">
         <div class="search-container" ref="searchContainer">
           <div class="search-bar glass-panel" :class="{ focused: showResults && searchResults.length > 0 }">
+            <Search :size="16" class="search-icon" />
             <input 
               type="text" 
               v-model="searchQuery" 
@@ -126,6 +135,7 @@ const initials = computed(() => {
           </div>
         </NuxtLink>
         <NuxtLink v-else to="/login" class="login-btn text-accent">
+          <LogIn :size="16" class="login-icon" />
           {{ t('account') }}
         </NuxtLink>
       </header>
@@ -159,21 +169,17 @@ const initials = computed(() => {
   margin-bottom: 48px;
 }
 
-.logo-icon {
+.logo-icon-svg {
   width: 32px;
   height: 32px;
-  background: var(--accent-color);
-  border-radius: 8px;
-  box-shadow: 0 0 10px 0 var(--accent-color);
-}
-
-.nav-menu {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  color: var(--accent-color);
+  filter: drop-shadow(0 0 8px var(--accent-color));
 }
 
 .nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 12px 16px;
   border-radius: 8px;
   color: var(--text-secondary);
@@ -181,9 +187,14 @@ const initials = computed(() => {
   transition: all 0.2s ease;
 }
 
-.nav-item:hover, .nav-item.active {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-primary);
+.nav-icon {
+  font-size: 18px;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .main-content {
@@ -208,12 +219,18 @@ const initials = computed(() => {
 }
 
 .search-bar {
-  padding: 12px 20px;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
+  gap: 10px;
   border-radius: 20px;
   transition: all 0.3s ease;
   position: relative;
+}
+
+.search-icon {
+  color: var(--text-secondary);
+  font-size: 16px;
 }
 
 .search-bar.focused {
@@ -329,6 +346,9 @@ const initials = computed(() => {
 }
 
 .login-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 8px 16px;
   border-radius: 12px;
   background: rgba(35, 134, 54, 0.1);
@@ -337,6 +357,10 @@ const initials = computed(() => {
   text-decoration: none;
   border: 1px solid var(--accent-color);
   transition: all 0.2s ease;
+}
+
+.login-icon {
+  font-size: 16px;
 }
 
 .login-btn:hover {

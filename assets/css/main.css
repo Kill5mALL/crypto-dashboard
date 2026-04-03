@@ -37,6 +37,9 @@ body {
 
 .text-green { color: var(--status-green); }
 .text-red { color: var(--status-red); }
+.text-blue { color: #58a6ff; }
+.text-orange { color: #ffa657; }
+.text-purple { color: #bc8cff; }
 
 /* Typography */
 h1, h2, h3, h4 { margin: 0; font-weight: 600; }

@@ -2,7 +2,12 @@
   <div class="chart-wrapper">
     <canvas ref="canvasRef" class="price-canvas"></canvas>
     <div v-if="hoveredPoint" class="chart-tooltip" :style="tooltipStyle">
-      <span class="tooltip-price">${{ hoveredPoint.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
+      <span class="tooltip-price">
+        ${{ hoveredPoint.price.toLocaleString(undefined, { 
+          minimumFractionDigits: 2, 
+          maximumFractionDigits: hoveredPoint.price < 1 ? 6 : 2 
+        }) }}
+      </span>
       <span class="tooltip-date">{{ hoveredPoint.date }}</span>
     </div>
   </div>

@@ -1,54 +1,16 @@
-<template>
-  <div class="auth-container">
-    <div class="glass-panel auth-card">
-      <div class="auth-header">
-        <div class="logo-icon-large"></div>
-        <h2>{{ isLogin ? t('welcomeBack') : t('createAccount') }}</h2>
-        <p>{{ isLogin ? t('signInToAccess') : t('signUpToStart') }}</p>
-      </div>
-
-      <div class="auth-form">
-        <div class="form-group" v-if="!isLogin">
-          <label>{{ t('displayName') }}</label>
-          <input v-model="name" type="text" class="custom-input" :placeholder="t('enterName')" />
-        </div>
-        
-        <div class="form-group">
-          <label>{{ t('emailAddress') }}</label>
-          <input v-model="email" type="email" class="custom-input" placeholder="you@example.com" />
-        </div>
-        
-        <div class="form-group">
-          <label>Password</label>
-          <input v-model="password" type="password" class="custom-input" :placeholder="t('enterPassword')" />
-        </div>
-
-        <div v-if="errorMessage" class="error-banner">
-          {{ errorMessage }}
-        </div>
-
-        <button class="action-btn w-100 text-accent mt-16" @click="handleSubmit">
-          {{ isLogin ? t('account') : t('createAccount') }}
-        </button>
-      </div>
-
-      <div class="auth-footer">
-        <span v-if="isLogin">
-          {{ t('dontHaveAccount') }} <a href="#" @click.prevent="toggleMode">{{ t('createAccount') }}</a>
-        </span>
-        <span v-else>
-          {{ t('alreadyHaveAccount') }} <a href="#" @click.prevent="toggleMode">{{ t('account') }}</a>
-        </span>
-      </div>
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuth } from '~/composables/useAuth';
 import { useSettings } from '~/composables/useSettings';
+import { 
+  Zap, 
+  User, 
+  Mail, 
+  Lock, 
+  LogIn, 
+  UserPlus 
+} from 'lucide-vue-next';
 
 const isLogin = ref(true);
 const name = ref('');
@@ -101,6 +63,64 @@ const handleSubmit = () => {
 };
 </script>
 
+<template>
+  <div class="auth-container">
+    <div class="glass-panel auth-card">
+      <div class="auth-header">
+        <Zap class="logo-icon-svg-large" />
+        <h2>{{ isLogin ? t('welcomeBack') : t('createAccount') }}</h2>
+        <p>{{ isLogin ? t('signInToAccess') : t('signUpToStart') }}</p>
+      </div>
+
+      <div class="auth-form">
+        <div class="form-group" v-if="!isLogin">
+          <label>{{ t('displayName') }}</label>
+          <div class="input-wrapper">
+            <User :size="18" class="input-icon" />
+            <input v-model="name" type="text" class="custom-input icon-padding" :placeholder="t('enterName')" />
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>{{ t('emailAddress') }}</label>
+          <div class="input-wrapper">
+            <Mail :size="18" class="input-icon" />
+            <input v-model="email" type="email" class="custom-input icon-padding" placeholder="you@example.com" />
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <Lock :size="18" class="input-icon" />
+            <input v-model="password" type="password" class="custom-input icon-padding" :placeholder="t('enterPassword')" />
+          </div>
+        </div>
+
+        <div v-if="errorMessage" class="error-banner">
+          {{ errorMessage }}
+        </div>
+
+        <button class="action-btn w-100 text-accent mt-16" @click="handleSubmit">
+          <div class="btn-content">
+            <component :is="isLogin ? LogIn : UserPlus" :size="20" class="btn-icon" />
+            <span>{{ isLogin ? t('account') : t('createAccount') }}</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="auth-footer">
+        <span v-if="isLogin">
+          {{ t('dontHaveAccount') }} <a href="#" @click.prevent="toggleMode">{{ t('createAccount') }}</a>
+        </span>
+        <span v-else>
+          {{ t('alreadyHaveAccount') }} <a href="#" @click.prevent="toggleMode">{{ t('account') }}</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</template>
+
 <style scoped>
 .auth-container {
   display: flex;
@@ -127,13 +147,12 @@ const handleSubmit = () => {
   gap: 12px;
 }
 
-.logo-icon-large {
+.logo-icon-svg-large {
   width: 48px;
   height: 48px;
-  background: var(--accent-color);
-  border-radius: 12px;
+  color: var(--accent-color);
   margin-bottom: 8px;
-  box-shadow: 0 0 15px 0 var(--accent-color);
+  filter: drop-shadow(0 0 8px var(--accent-color));
 }
 
 .auth-header h2 {
@@ -182,6 +201,23 @@ const handleSubmit = () => {
   box-shadow: 0 0 0 1px var(--accent-color);
 }
 
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.icon-padding {
+  padding-left: 44px;
+}
+
 .error-banner {
   padding: 12px;
   background: rgba(255, 107, 107, 0.1);
@@ -207,6 +243,17 @@ const handleSubmit = () => {
 .action-btn:hover {
   background: rgba(35, 134, 54, 0.2);
   transform: translateY(-2px);
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-icon {
+  flex-shrink: 0;
 }
 
 .w-100 {

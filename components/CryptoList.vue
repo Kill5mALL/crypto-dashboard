@@ -14,11 +14,36 @@
     <table v-else class="crypto-table">
       <thead>
         <tr>
-          <th>{{ t('asset') }}</th>
-          <th>{{ t('price') }}</th>
-          <th>{{ t('change24h') }}</th>
-          <th>{{ t('marketCap') }}</th>
-          <th>{{ t('volume24h') }}</th>
+          <th>
+            <div class="header-content">
+              <Coins :size="14" class="header-icon" />
+              <span>{{ t('asset') }}</span>
+            </div>
+          </th>
+          <th>
+            <div class="header-content">
+              <DollarSign :size="14" class="header-icon" />
+              <span>{{ t('price') }}</span>
+            </div>
+          </th>
+          <th>
+            <div class="header-content">
+              <LineChart :size="14" class="header-icon" />
+              <span>{{ t('change24h') }}</span>
+            </div>
+          </th>
+          <th>
+            <div class="header-content">
+              <BarChart :size="14" class="header-icon" />
+              <span>{{ t('marketCap') }}</span>
+            </div>
+          </th>
+          <th>
+            <div class="header-content">
+              <Activity :size="14" class="header-icon" />
+              <span>{{ t('volume24h') }}</span>
+            </div>
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -33,8 +58,12 @@
             </div>
           </td>
           <td class="price">{{ currencySign }}{{ formatPrice(coin.current_price) }}</td>
-          <td :class="coin.price_change_percentage_24h >= 0 ? 'text-green' : 'text-red'">
-            {{ coin.price_change_percentage_24h >= 0 ? '+' : '' }}{{ coin.price_change_percentage_24h?.toFixed(2) }}%
+          <td>
+            <div :class="['change-badge', coin.price_change_percentage_24h >= 0 ? 'bg-green' : 'bg-red']">
+              <TrendingUp v-if="coin.price_change_percentage_24h >= 0" :size="14" class="trend-icon" />
+              <TrendingDown v-else :size="14" class="trend-icon" />
+              <span>{{ Math.abs(coin.price_change_percentage_24h || 0)?.toFixed(2) }}%</span>
+            </div>
           </td>
           <td>{{ currencySign }}{{ formatCompact(coin.market_cap) }}</td>
           <td>{{ currencySign }}{{ formatCompact(coin.total_volume) }}</td>
@@ -146,6 +175,42 @@ const formatCompact = (val: number) => {
 .crypto-row td {
   padding: 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  vertical-align: middle;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-icon {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.change-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.bg-green {
+  background: rgba(63, 185, 80, 0.15);
+  color: #3fb950;
+}
+
+.bg-red {
+  background: rgba(248, 81, 73, 0.15);
+  color: #f85149;
+}
+
+.trend-icon {
+  font-size: 14px;
 }
 
 .asset-info {

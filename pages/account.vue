@@ -21,7 +21,10 @@
           <div class="profile-info" v-if="!isEditing">
             <h2>{{ profile.name || t('anonymous') }}</h2>
             <p>{{ profile.email || t('noEmail') }}</p>
-            <span class="status-badge">{{ t('verified') }}</span>
+            <span class="status-badge">
+              <CheckCircle :size="14" />
+              {{ t('verified') }}
+            </span>
           </div>
           
           <div class="profile-info edit-form" v-else>
@@ -37,9 +40,15 @@
               <label>{{ t('avatar') }}</label>
               <div class="avatar-upload-actions">
                 <input type="file" accept="image/*" ref="fileInput" class="hidden-input" @change="handleFileUpload" />
-                <button class="action-btn-outline" @click="triggerFileUpload">{{ t('uploadImage') }}</button>
+                <button class="action-btn-outline" @click="triggerFileUpload">
+                  <Upload :size="16" />
+                  {{ t('uploadImage') }}
+                </button>
                 <div v-if="editForm.avatarUrl" class="avatar-preview-small" :style="`background-image: url(${editForm.avatarUrl})`"></div>
-                <button v-if="editForm.avatarUrl" class="action-btn-text text-red" @click="editForm.avatarUrl = ''">{{ t('remove') }}</button>
+                <button v-if="editForm.avatarUrl" class="action-btn-text text-red" @click="editForm.avatarUrl = ''">
+                  <Trash2 :size="16" />
+                  {{ t('remove') }}
+                </button>
               </div>
             </div>
             <div v-if="errorMessage" style="color: #ff6b6b; font-size: 13px; margin-top: 4px;">
@@ -48,12 +57,24 @@
           </div>
 
           <div v-if="!isEditing" class="profile-actions">
-            <button class="action-btn text-accent" @click="startEdit">{{ t('editProfile') }}</button>
-            <button class="action-btn-outline ml-12" @click="handleLogout">{{ t('logout') }}</button>
+            <button class="action-btn text-accent" @click="startEdit">
+              <Edit3 :size="18" />
+              {{ t('editProfile') }}
+            </button>
+            <button class="action-btn-outline ml-12" @click="handleLogout">
+              <LogOut :size="18" />
+              {{ t('logout') }}
+            </button>
           </div>
           <div v-else class="edit-actions">
-            <button class="action-btn-outline" @click="cancelEdit">{{ t('cancel') }}</button>
-            <button class="action-btn text-accent" @click="saveEdit">{{ t('save') }}</button>
+            <button class="action-btn-outline" @click="cancelEdit">
+              <X :size="18" />
+              {{ t('cancel') }}
+            </button>
+            <button class="action-btn text-accent" @click="saveEdit">
+              <CheckIcon :size="18" />
+              {{ t('save') }}
+            </button>
           </div>
         </div>
       </div>
@@ -67,6 +88,15 @@ import { useRouter } from 'vue-router';
 import { useProfile } from '~/composables/useProfile';
 import { useAuth } from '~/composables/useAuth';
 import { useSettings } from '~/composables/useSettings';
+import { 
+  CheckCircle, 
+  Upload, 
+  Trash2, 
+  Edit3, 
+  LogOut, 
+  X, 
+  CheckIcon 
+} from 'lucide-vue-next';
 
 definePageMeta({
   middleware: 'auth'
@@ -337,6 +367,12 @@ const handleLogout = () => {
 .action-btn-outline:hover {
   background: rgba(255, 255, 255, 0.05);
   border-color: var(--text-secondary);
+}
+
+.action-btn, .action-btn-outline, .action-btn-text, .status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .action-btn-text {

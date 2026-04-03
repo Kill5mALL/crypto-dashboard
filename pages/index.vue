@@ -16,21 +16,30 @@
     
     <div class="overview-cards">
       <div class="stat-card glass-panel">
-        <span class="label">{{ t('marketCap') }}</span>
+        <div class="card-header">
+          <BarChart3 :size="20" class="card-icon text-blue" />
+          <span class="label">{{ t('marketCap') }}</span>
+        </div>
         <div class="value-row">
           <span class="value">{{ currencySign }}2.4T</span>
           <span class="change text-green">+2.4%</span>
         </div>
       </div>
       <div class="stat-card glass-panel">
-        <span class="label">{{ t('volume24h') }}</span>
+        <div class="card-header">
+          <Activity :size="20" class="card-icon text-orange" />
+          <span class="label">{{ t('volume24h') }}</span>
+        </div>
         <div class="value-row">
           <span class="value">{{ currencySign }}64.2B</span>
           <span class="change text-red">-1.2%</span>
         </div>
       </div>
       <div class="stat-card glass-panel">
-        <span class="label">{{ t('dominance') }}</span>
+        <div class="card-header">
+          <PieChart :size="20" class="card-icon text-purple" />
+          <span class="label">{{ t('dominance') }}</span>
+        </div>
         <div class="value-row">
           <span class="value">52.4%</span>
         </div>
@@ -132,21 +141,34 @@ const { data: coins, pending, error } = useFetch<any[]>('/api/markets', {
 }
 
 .stat-card {
-  padding: 20px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  transition: transform 0.2s ease;
+  gap: 16px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .stat-card:hover {
   transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-icon {
+  font-size: 20px;
 }
 
 .label {
   color: var(--text-secondary);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .value-row {

@@ -7,7 +7,9 @@
     <div class="settings-grid">
       <!-- Language Section -->
       <section class="settings-card glass-panel">
-        <div class="card-icon language-icon"></div>
+        <div class="card-icon">
+          <Languages class="icon-accent" />
+        </div>
         <div class="card-content">
           <h3>{{ t('language') }}</h3>
           <div class="language-options">
@@ -31,7 +33,9 @@
 
       <!-- Theme Presets Section -->
       <section class="settings-card glass-panel">
-        <div class="card-icon theme-icon"></div>
+        <div class="card-icon">
+          <Palette class="icon-accent" />
+        </div>
         <div class="card-content">
           <h3>{{ t('presets') }}</h3>
           <div class="color-presets">
@@ -44,7 +48,9 @@
               :class="{ active: accentColor === preset.color }"
               @click="updateTheme(preset.color)"
             >
-              <div v-if="accentColor === preset.color" class="check-mark" :style="{ color: getContrastColor(preset.color) }">✓</div>
+              <div v-if="accentColor === preset.color" class="check-mark" :style="{ color: getContrastColor(preset.color) }">
+                <Check :size="18" />
+              </div>
             </button>
           </div>
         </div>
@@ -52,7 +58,9 @@
 
       <!-- Custom HEX Section -->
       <section class="settings-card glass-panel">
-        <div class="card-icon custom-icon"></div>
+        <div class="card-icon">
+          <Pipette class="icon-accent" />
+        </div>
         <div class="card-content">
           <h3>{{ t('customColor') }}</h3>
           <div class="custom-color-input">
@@ -78,7 +86,9 @@
 
       <!-- API Configuration Section -->
       <section class="settings-card glass-panel full-width">
-        <div class="card-icon api-icon"></div>
+        <div class="card-icon">
+          <KeyRound class="icon-accent" />
+        </div>
         <div class="card-content">
           <h3>{{ t('apiConfig') }}</h3>
           <div class="api-key-input">
@@ -92,7 +102,7 @@
           </div>
           <p class="hint">{{ t('apiKeyHint') }}</p>
           <a href="https://www.coingecko.com/en/api/pricing" target="_blank" class="api-link">
-            {{ t('getApiKey') }} →
+            {{ t('getApiKey') }} <ExternalLink :size="14" style="display: inline-block; vertical-align: middle; margin-left: 4px;" />
           </a>
         </div>
       </section>
@@ -321,11 +331,10 @@ function getContrastColor(hex: string) {
   margin-top: 8px;
 }
 
-/* Icon classes */
-.language-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='%238b949e' viewBox='0 0 16 16'%3E%3Cpath d='M4.545 6.714L4.11 8H3l1.862-5h1.284L8 8H6.833l-.435-1.286H4.545zm1.634-.736L5.443 3.99 4.716 5.978h1.463z'/%3E%3Cpath d='M0 15a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1H0zm4-4h8a1 1 0 0 1 1 1H3a1 1 0 0 1 1-1z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; }
-.theme-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='%238b949e' viewBox='0 0 16 16'%3E%3Cpath d='M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 13V2a6 6 0 1 1 0 12z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; }
-.custom-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='%238b949e' viewBox='0 0 16 16'%3E%3Cpath d='M13.354.646a1.207 1.207 0 0 0-1.708 0L8.5 3.793l-.646-.647a.5.5 0 1 0-.708.708L8.293 5l-7.147 7.146a.5.5 0 0 0-.146.354v2.5a.5.5 0 0 0 .5.5h2.5a.5.5 0 0 0 .354-.146L11.5 8.207l1.146 1.147a.5.5 0 0 0 .708-.708l-.647-.646 3.147-3.146a1.207 1.207 0 0 0 0-1.708l-2-2z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; }
-.api-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='%238b949e' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 11.5a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5zm3 0a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5zm3 0a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5zm3 0a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5zM3 3h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; }
+.icon-accent {
+  font-size: 24px;
+  color: var(--accent-color);
+}
 
 /* Preview Banner */
 .preview-banner {

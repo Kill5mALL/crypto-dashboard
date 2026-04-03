@@ -10,6 +10,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@nuxt/icon": "^2.2.1",
     "lucide-vue-next": "^0.368.0",
     "nuxt": "^3.11.2",
     "vue": "^3.4.21",

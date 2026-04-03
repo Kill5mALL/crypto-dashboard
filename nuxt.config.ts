@@ -1,6 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  devtools: { enabled: true },
+  devtools: { enabled: false },
+  modules: [],
   runtimeConfig: {
     coingeckoApiKey: process.env.COINGECKO_API_KEY,
   },
@@ -18,6 +19,14 @@ export default defineNuxtConfig({
           href: 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap'
         }
       ]
+    }
+  },
+  experimental: {
+    appManifest: false
+  },
+  vite: {
+    server: {
+      allowedHosts: ['.trycloudflare.com']
     }
   }
 })
